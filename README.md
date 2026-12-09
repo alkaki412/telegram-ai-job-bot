@@ -12,11 +12,10 @@
   - الروابط تُبنى بالكود؛ **لا يتم سحب (scraping) أي بيانات** من المنصات.
 - محادثة مع Claude (موديل Haiku) بلهجة حجازية، مع توجيه المستخدم لأمر `/jobs`.
 - حد يومي لكل مستخدم لحماية التكلفة.
-- رفع السيرة الذاتية (PDF) وتلخيصها: **لمالك البوت فقط حالياً**.
+- رفع السيرة الذاتية (PDF) واستخراج المسمى والمدينة والمهارات منها، **بموافقة المستخدم (`/agree`)**، وتُعالج في الذاكرة ولا تُحفظ (انظر `PRIVACY.md`). الميزة **مغلقة افتراضياً** (`PUBLIC_CV_UPLOAD=0`) لحين مراجعة الخصوصية.
 
 ## 🛣️ القادم
-- رفع السيرة من أي باحث عن عمل، واستخراج المسمى والمهارات والمدينة تلقائياً، ثم البحث بناءً عليها.
-- حذف السيرة فوراً بعد القراءة، وإشعار خصوصية واضح (نظام حماية البيانات الشخصية).
+- فتح رفع السيرة للعموم بعد المراجعة النظامية للخصوصية (نظام حماية البيانات الشخصية).
 - تشغيل على سيرفر 24 ساعة.
 
 ## ⚙️ التشغيل
@@ -43,11 +42,10 @@ A Saudi-built Telegram bot powered by Claude and Python that helps job seekers i
 - `/jobs <title> in <city>` returns the top 5 web results plus one-tap buttons that open the same search on LinkedIn, Bayt.com and Jadarat. Links are built in code; the bot does **not** scrape any platform.
 - Chat with Claude (Haiku) using a structured system prompt that points users to `/jobs`.
 - Per-user daily limits to control API cost.
-- CV (PDF) upload and summarising: **owner only for now**.
+- CV (PDF) upload with consent (`/agree`): extracts title, city and skills in memory, nothing stored. **Off by default** (`PUBLIC_CV_UPLOAD=0`) until privacy review.
 
 **Roadmap**
-- Public CV upload with automatic extraction of title, skills and city, then search based on it.
-- Delete the CV right after reading; clear privacy notice.
+- Open CV upload to the public after privacy/legal review.
 - 24/7 hosting.
 
 **Run**
