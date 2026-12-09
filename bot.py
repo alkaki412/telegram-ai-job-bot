@@ -44,6 +44,11 @@ CV_LIMIT = int(os.environ.get("DAILY_CV_LIMIT") or 3)            # سير لكل
 MAX_PDF_BYTES = 5 * 1024 * 1024                                  # الحد الأقصى لحجم الملف
 consented = set()  # من وافقوا على إشعار الخصوصية (في الذاكرة فقط، تتصفر عند إعادة التشغيل)
 
+LIMIT_MSG = ("شكراً لتفاعلك يا غالي 🤍\n"
+             "انتهى رصيد تجربتك لليوم، وتركنا الفرصة لمتابعين ثانيين يجربون البوت معنا.\n"
+             "البوت لسه تجريبي، وبإذن الله بيصدر بشكل احترافي ونهائي قريب 🇸🇦\n"
+             "تعال بكرة وكمّل معنا 🙏")
+
 PRIVACY_TEXT = """🔐 إشعار الخصوصية
 
 عند رفع سيرتك الذاتية:
@@ -207,7 +212,7 @@ async def jobs(update: Update, context: ContextTypes.DEFAULT_TYPE):
             "/jobs مشرف ألياف في جدة\n/jobs data analyst in Riyadh")
         return
     if not allowed(update.effective_user.id, "jobs", JOBS_LIMIT):
-        await update.message.reply_text("وصلت الحد اليومي للبحث، تعال بكرة يا غالي 🙏")
+        await update.message.reply_text(LIMIT_MSG)
         return
     kw, city = parse_query(context.args)
     await send_job_results(update.message, kw, city)
@@ -215,7 +220,7 @@ async def jobs(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 async def chat(update: Update, context: ContextTypes.DEFAULT_TYPE):
     if not allowed(update.effective_user.id, "chat", CHAT_LIMIT):
-        await update.message.reply_text("وصلت الحد اليومي للمحادثة، تعال بكرة يا غالي 🙏")
+        await update.message.reply_text(LIMIT_MSG)
         return
     await update.message.chat.send_action("typing")
     system = SYSTEM_PUBLIC
@@ -262,7 +267,7 @@ async def handle_public_cv(update: Update):
         await update.message.reply_text("الملف كبير، الحد الأقصى 5 ميجا 📄")
         return
     if not allowed(uid, "cv", CV_LIMIT):
-        await update.message.reply_text("وصلت الحد اليومي لرفع السير، تعال بكرة يا غالي 🙏")
+        await update.message.reply_text(LIMIT_MSG)
         return
     await update.message.reply_text("استلمت سيرتك 📄 أقراها وبمسحها بعد القراءة...")
     info = None
